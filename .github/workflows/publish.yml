@@ -13,7 +13,7 @@ concurrency:
 jobs:
   changelog-version:
     name: Generate changelog & version
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     outputs:
       version: ${{ steps.version.outputs.version }}
       changelog: ${{ steps.changelog.outputs.changelog }}
@@ -66,6 +66,16 @@ jobs:
             archive_ext: tgz
             kind: linux
 
+          - target: aarch64-unknown-linux-gnu
+            os: ubuntu-26.04-arm
+            archive_ext: tgz
+            kind: linux
+
+          - target: aarch64-unknown-linux-musl
+            os: ubuntu-26.04-arm
+            archive_ext: tgz
+            kind: linux
+
           - target: x86_64-apple-darwin
             os: macos-15-intel
             archive_ext: tgz
@@ -106,13 +116,13 @@ jobs:
     - shell: bash
       run: mkdir "$SUBFOLDER"
 
-    - if: matrix.target == 'x86_64-unknown-linux-musl'
+    - if: matrix.target == 'x86_64-unknown-linux-musl' || matrix.target == 'aarch64-unknown-linux-musl'
       env:
-        # renovate: datasource=deb depName=musl-tools registryUrl=https://archive.ubuntu.com/ubuntu?suite=noble&components=main,multiverse,restricted,universe&binaryArch=amd64
-        MUSL_TOOLS_VERSION: 1.2.4-2
+        # renovate: datasource=deb depName=musl-dev registryUrl=https://archive.ubuntu.com/ubuntu?suite=resolute&components=main,multiverse,restricted,universe&binaryArch=amd64
+        MUSL_DEV_VERSION: 1.2.5-3build1
       run: |
         sudo apt update
-        sudo apt install -y --no-install-recommends "musl-tools=$MUSL_TOOLS_VERSION"
+        sudo apt install -y --no-install-recommends "musl-dev=$MUSL_DEV_VERSION"
 
     - shell: bash
       run: cargo build --locked --target=${{ matrix.target }} --release
@@ -168,6 +178,14 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: x86_64-unknown-linux-musl
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: aarch64-unknown-linux-gnu
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: aarch64-unknown-linux-musl
           path: dist
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
