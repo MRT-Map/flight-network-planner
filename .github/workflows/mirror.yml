@@ -4,9 +4,10 @@ on:
   create:
   delete:
   push:
-    branches: "**"
-    tags: "**"
+    branches: ["**"]
+    tags: ["**"]
 
+permissions: {}
 concurrency:
   group: git-mirror
 
