@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.2.18 (20261206)
+upgrade dependencies, revamp ci
+
 ## v1.2.17 (20261022)
 upgrade dependencies, update for eMudhra
 

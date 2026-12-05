@@ -8,6 +8,9 @@ inputs:
   cache:
     description: cache
     default: "true"
+  use-actions-config:
+    description: use-actions-config
+    default: "true"
 outputs:
   mise-action:
     description: mise-action output
@@ -19,6 +22,9 @@ outputs:
 runs:
   using: composite
   steps:
+    - if: runner.os == 'Linux'
+      uses: rui314/setup-mold@9c9c13bf4c3f1adef0cc596abc155580bcb04444
+
     - id: mise-action
       uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
       with:
@@ -30,6 +36,7 @@ runs:
       if: inputs.cache
       uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
-    - run: mise install rust --force
+    - run: |
+        cp .github/actions_config.toml ~/.cargo/config.toml
       shell: bash
-
+      if: inputs.use-actions.config
