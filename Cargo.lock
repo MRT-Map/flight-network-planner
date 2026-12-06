@@ -886,9 +886,9 @@ dependencies = [
 
 [[package]]
 name = "serde-saphyr"
-version = "3.0.0-rc.1"
+version = "3.0.0-rc.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "34624162e8c491a945c7dbf4b1affb57423ad5c6aaf0347b3c1179cb968b844c"
+checksum = "cb0a43c203351bbaaff62968378db8535168989fd668e8a46b31bc0ccf124f5e"
 dependencies = [
  "annotate-snippets",
  "base64",
