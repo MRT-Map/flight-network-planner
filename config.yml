@@ -79,26 +79,23 @@ restricted_between:
     [REF, OAI],
   ]
 restricted_to:
-  MWT: [DFM, DPH, VDA, DJE, WMA, RIV, MAX, MMA, LAR, VFW, SEG, RAA]
+  MWT: [DFM, DPH, VDA, DJE, WMA, RIV, MAX, MMA, LAR, VFW, SEG, RAA] # i forgot why
   PIA: [MWT]
   PCA: [MWT]
   MBI: [MWT]
-  MWK: [MWT]
-  PXA: [EEA, PXL]
-  NPR: [ZRZ]
+  NPR: [ZRZ] # hard
   GEP: [PFR, YNB, NPR, CAR, GLA]
-  ERZ: [NPR]
-  TRK: [MWT]
+  ERZ: [NPR] # hard (?)
 preferred_between: [[KEK, KZH]]
 preferred_to:
   PCE: [SVS, MWT]
-  PCA: [PCE, RED, PIA, EEA]
+  PCA: [PCE, RED, PIA, EEA] # hard
   SHI: [CIA, KEK, TOU]
   GOD: [CIA, MWT, AIX, NPR]
   WCC: [CIA, AIX, MWT, EIA]
-  EMI: [PCE, MWT]
+  EMI: [PCE, MWT] # hard
   OAI: [WHT]
-  TRK: [NPR, GBE, VFW] # temp
+  TRK: [MAX, NPR, GBE, VFW] # hard
 no_dupes: [WMA, CAP, DHA, PCE, WCC, EYE, TRK]
 
 # == Airport restrictions ==
