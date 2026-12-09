@@ -476,9 +476,9 @@ checksum = "42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c"
 
 [[package]]
 name = "gatelogue-types"
-version = "3.1.5+13"
+version = "3.1.6+13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5331fa426152891b252b64e456b9f8f2de5d933b8d30e0ab004a03cc382379d5"
+checksum = "e218709d9310a583c7c1eef066992dea7724af7419880f4c5e64b7c0fdedb3b6"
 dependencies = [
  "anyhow",
  "enum_dispatch",
