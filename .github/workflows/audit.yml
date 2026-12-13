@@ -28,7 +28,7 @@ jobs:
           submodules: true
       - uses: $/.github/actions/mise
         with:
-          envs: ''
+          envs: 'audit,lint,msrv'
 
       - run: mise audit --format sarif > mise-audit.sarif
 
